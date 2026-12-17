@@ -270,15 +270,15 @@ button {
   left: 16px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 8px;
+  gap: 10px;
+  padding: 14px 10px;
   border-radius: 16px;
 }
 
 .tool {
   position: relative;
   width: 48px;
-  height: 44px;
+  height: 52px;
   border: none;
   border-radius: 12px;
   background: transparent;
@@ -313,13 +313,13 @@ button {
 .toolbar-divider {
   height: 1px;
   background: var(--chrome-border);
-  margin: 4px 2px;
+  margin: 8px 2px;
 }
 
 .sticker-tray {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2px;
+  gap: 8px 4px;
 }
 
 .sticker {
@@ -327,7 +327,7 @@ button {
   background: transparent;
   border-radius: 8px;
   font-size: 18px;
-  padding: 3px;
+  padding: 8px 3px;
   transition: transform 0.15s;
 }
 
