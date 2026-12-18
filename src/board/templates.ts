@@ -13,7 +13,7 @@ function builder() {
   const arrow = (from: string, to: string) => {
     shapes.push({ id: newId(), kind: "arrow", from, to, color: "ink" });
   };
-  const sticky = (x: number, y: number, text: string, color = "#ffe066") =>
+  const sticky = (x: number, y: number, text: string, color = "#fff0a8") =>
     box({ kind: "sticky", x, y, w: 170, h: 150, color, text });
   const heading = (x: number, y: number, w: number, text: string, color: string) =>
     box({ kind: "rect", x, y, w, h: 64, color, text, bold: true, fontSize: 20 });
@@ -40,12 +40,12 @@ export const TEMPLATES: Template[] = [
       const b = builder();
       const center = b.box({ kind: "ellipse", x: 360, y: 260, w: 260, h: 150, color: "#c9b6ff", text: "What if lunch meetings were optional?", bold: true, fontSize: 19 });
       const ideas: [number, number, string, string][] = [
-        [80, 40, "Async updates on Mondays", "#ffe066"],
+        [80, 40, "Async updates on Mondays", "#fff0a8"],
         [400, 0, "Walking 1:1s", "#9be7b4"],
         [720, 40, "No-meeting Wednesday", "#8fd3ff"],
         [60, 470, "Shared playlist for focus", "#ff9ccf"],
         [400, 520, "Snack budget per squad", "#ffd4bc"],
-        [740, 470, "Demo day every Friday", "#ffe066"],
+        [740, 470, "Demo day every Friday", "#fff0a8"],
       ];
       for (const [x, y, text, color] of ideas) b.arrow(center, b.sticky(x, y, text, color));
       b.box({ kind: "sticker", x: 590, y: 220, w: 70, h: 70, color: "ink", text: "💡" });
@@ -68,7 +68,7 @@ export const TEMPLATES: Template[] = [
       cols.forEach(([name, color, notes], i) => {
         const x = i * 300;
         b.heading(x, 0, 260, name, color);
-        notes.forEach((text, j) => b.sticky(x + 45, 100 + j * 180, text, color === "#8fd3ff" ? "#ffe066" : color));
+        notes.forEach((text, j) => b.sticky(x + 45, 100 + j * 180, text, color === "#8fd3ff" ? "#fff0a8" : color));
       });
       return b.shapes;
     },
@@ -91,9 +91,9 @@ export const TEMPLATES: Template[] = [
         b.box({ kind: "rect", x, y, w: 350, h: 280, color, text: "", fontSize: 18 });
         b.box({ kind: "text", x: x + 16, y: y + 12, w: 200, h: 40, color: "#2b2a33", text, bold: true, fontSize: 20 });
       }
-      b.sticky(110, 90, "Dark mode", "#ffe066");
-      b.sticky(470, 80, "Self-serve onboarding", "#ffe066");
-      b.sticky(470, 380, "Rewrite billing", "#ffe066");
+      b.sticky(110, 90, "Dark mode", "#fff0a8");
+      b.sticky(470, 80, "Self-serve onboarding", "#fff0a8");
+      b.sticky(470, 380, "Rewrite billing", "#fff0a8");
       b.box({ kind: "text", x: -250, y: 260, w: 230, h: 40, color: "ink", text: "↑ More impact", fontSize: 18 });
       b.box({ kind: "text", x: 260, y: 600, w: 240, h: 40, color: "ink", text: "More effort →", fontSize: 18 });
       return b.shapes;
@@ -108,7 +108,7 @@ export const TEMPLATES: Template[] = [
       const b = builder();
       const start = b.box({ kind: "ellipse", x: 0, y: 40, w: 170, h: 100, color: "#9be7b4", text: "Request comes in", bold: true });
       const triage = b.box({ kind: "rect", x: 250, y: 40, w: 190, h: 100, color: "#8fd3ff", text: "Triage within 1 day" });
-      const decide = b.box({ kind: "ellipse", x: 520, y: 30, w: 200, h: 120, color: "#ffe066", text: "Is it urgent?", bold: true });
+      const decide = b.box({ kind: "ellipse", x: 520, y: 30, w: 200, h: 120, color: "#fff0a8", text: "Is it urgent?", bold: true });
       const now = b.box({ kind: "rect", x: 800, y: -80, w: 190, h: 100, color: "#ff9ccf", text: "Page on-call" });
       const later = b.box({ kind: "rect", x: 800, y: 160, w: 190, h: 100, color: "#c9b6ff", text: "Add to next sprint" });
       const done = b.box({ kind: "ellipse", x: 1070, y: 40, w: 160, h: 100, color: "#9be7b4", text: "Done 🎉", bold: true });
@@ -136,7 +136,7 @@ export const TEMPLATES: Template[] = [
         ["Thu", ["Customer calls", "Write the update"]],
         ["Fri", ["Demo + retro"]],
       ];
-      const colors = ["#ffe066", "#ff9ccf", "#8fd3ff", "#9be7b4", "#c9b6ff"];
+      const colors = ["#fff0a8", "#ff9ccf", "#8fd3ff", "#9be7b4", "#c9b6ff"];
       days.forEach(([day, items], i) => {
         const x = i * 220;
         b.heading(x, 0, 190, day, colors[i]);

@@ -16,7 +16,7 @@ export const THEMES: Record<ThemeId, Theme> = {
 };
 
 export const PALETTE = [
-  { name: "Lemon", value: "#ffe066" },
+  { name: "Lemon", value: "#fff0a8" },
   { name: "Peach", value: "#ffd4bc" },
   { name: "Bubblegum", value: "#ff9ccf" },
   { name: "Lilac", value: "#c9b6ff" },

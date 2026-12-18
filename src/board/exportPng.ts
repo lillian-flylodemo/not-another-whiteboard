@@ -1,3 +1,5 @@
+import cleanFontUrl from "@fontsource/figtree/files/figtree-latin-500-normal.woff2?url";
+import cleanFontBoldUrl from "@fontsource/figtree/files/figtree-latin-700-normal.woff2?url";
 import sketchyFontUrl from "@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2?url";
 import { boundsOf } from "./geometry";
 import type { Theme } from "./theme";
@@ -6,16 +8,27 @@ import type { Shape } from "./types";
 const PADDING = 60;
 const SCALE = 2;
 
-/** An SVG drawn through <img> cannot reach the page's web fonts, so the font is inlined as a data URL. */
-async function sketchyFontFace(): Promise<string> {
-  const blob = await (await fetch(sketchyFontUrl)).blob();
-  const dataUrl = await new Promise<string>((resolve, reject) => {
+async function fontDataUrl(url: string): Promise<string> {
+  const blob = await (await fetch(url)).blob();
+  return new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result as string);
     reader.onerror = () => reject(reader.error);
     reader.readAsDataURL(blob);
   });
-  return `@font-face{font-family:"Patrick Hand";src:url(${dataUrl}) format("woff2");}`;
+}
+
+/** An SVG drawn through <img> cannot reach the page's web fonts, so the font is inlined as a data URL. */
+async function boardFontFace(sketchy: boolean): Promise<string> {
+  if (sketchy) {
+    const dataUrl = await fontDataUrl(sketchyFontUrl);
+    return `@font-face{font-family:"Patrick Hand";src:url(${dataUrl}) format("woff2");}`;
+  }
+  const [regular, bold] = await Promise.all([fontDataUrl(cleanFontUrl), fontDataUrl(cleanFontBoldUrl)]);
+  return [
+    `@font-face{font-family:"Figtree";font-weight:500;src:url(${regular}) format("woff2");}`,
+    `@font-face{font-family:"Figtree";font-weight:700;src:url(${bold}) format("woff2");}`,
+  ].join("");
 }
 
 /** Renders the live board (without selection chrome) to a PNG blob cropped to its content. */
@@ -39,11 +52,9 @@ export async function boardToPng(svg: SVGSVGElement, shapes: Shape[], theme: The
   bg.setAttribute("height", String(height));
   bg.setAttribute("fill", theme.background);
   clone.insertBefore(bg, clone.querySelector("[data-content]"));
-  if (sketchy) {
-    const style = document.createElementNS("http://www.w3.org/2000/svg", "style");
-    style.textContent = await sketchyFontFace();
-    clone.insertBefore(style, clone.firstChild);
-  }
+  const style = document.createElementNS("http://www.w3.org/2000/svg", "style");
+  style.textContent = await boardFontFace(sketchy);
+  clone.insertBefore(style, clone.firstChild);
 
   const markup = new XMLSerializer().serializeToString(clone);
   const url = URL.createObjectURL(new Blob([markup], { type: "image/svg+xml;charset=utf-8" }));

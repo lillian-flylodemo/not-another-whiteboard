@@ -9,7 +9,7 @@ const box = (id: string, x = 0, y = 0): BoxShape => ({
   y,
   w: 100,
   h: 100,
-  color: "#ffe066",
+  color: "#fff0a8",
   text: id,
 });
 
@@ -110,6 +110,18 @@ describe("board persistence", () => {
         shapes: [{ ...box("a"), color: "#ffb38a" }, box("b")],
       }),
     );
-    expect(loadBoard(storage)?.map((s) => s.color)).toEqual(["#ffd4bc", "#ffe066"]);
+    expect(loadBoard(storage)?.map((s) => s.color)).toEqual(["#ffd4bc", "#fff0a8"]);
+  });
+
+  it("migrates the old saturated lemon to pastel lemon", () => {
+    const storage = memory();
+    storage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        shapes: [{ ...box("a"), color: "#ffe066" }],
+      }),
+    );
+    expect(loadBoard(storage)?.[0]?.color).toBe("#fff0a8");
   });
 });

@@ -107,6 +107,7 @@ interface SavedBoard {
 /** Soften the old saturated peach so saved boards pick up the pastel palette. */
 const COLOR_MIGRATIONS: Record<string, string> = {
   "#ffb38a": "#ffd4bc",
+  "#ffe066": "#fff0a8",
 };
 
 function migrateShapeColors(shapes: Shape[]): Shape[] {

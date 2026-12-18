@@ -4,7 +4,7 @@ import { resolveColor, type Theme } from "./theme";
 import type { ArrowShape, BoxShape } from "./types";
 
 export const SKETCHY_FONT = `"Patrick Hand", "Comic Sans MS", "Chalkboard SE", cursive`;
-export const CLEAN_FONT = `"Inter", "Segoe UI", system-ui, -apple-system, sans-serif`;
+export const CLEAN_FONT = `"Figtree", "Segoe UI", system-ui, -apple-system, sans-serif`;
 
 const DARK_TEXT = "#2b2a33";
 
