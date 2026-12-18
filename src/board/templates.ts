@@ -44,7 +44,7 @@ export const TEMPLATES: Template[] = [
         [400, 0, "Walking 1:1s", "#9be7b4"],
         [720, 40, "No-meeting Wednesday", "#8fd3ff"],
         [60, 470, "Shared playlist for focus", "#ff9ccf"],
-        [400, 520, "Snack budget per squad", "#ffb38a"],
+        [400, 520, "Snack budget per squad", "#ffd4bc"],
         [740, 470, "Demo day every Friday", "#ffe066"],
       ];
       for (const [x, y, text, color] of ideas) b.arrow(center, b.sticky(x, y, text, color));
@@ -62,7 +62,7 @@ export const TEMPLATES: Template[] = [
       b.title(0, -110, 640, "Sprint 42 retro");
       const cols: [string, string, string[]][] = [
         ["Went well 🌞", "#9be7b4", ["Launch landed on time", "Pairing on the API"]],
-        ["To improve 🌧️", "#ffb38a", ["Too many Slack pings", "Flaky staging deploys"]],
+        ["To improve 🌧️", "#ffd4bc", ["Too many Slack pings", "Flaky staging deploys"]],
         ["Actions ✅", "#8fd3ff", ["Owner for staging: Sam"]],
       ];
       cols.forEach(([name, color, notes], i) => {

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-const COLORS = ["#ffe066", "#ff9ccf", "#8fd3ff", "#9be7b4", "#c9b6ff", "#ffb38a", "#7c5cff"];
+const COLORS = ["#ffe066", "#ff9ccf", "#8fd3ff", "#9be7b4", "#c9b6ff", "#ffd4bc", "#7c5cff"];
 
 const PIECES = Array.from({ length: 90 }, (_, i) => ({
   left: Math.random() * 100,

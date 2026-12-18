@@ -104,12 +104,26 @@ interface SavedBoard {
   shapes: Shape[];
 }
 
+/** Soften the old saturated peach so saved boards pick up the pastel palette. */
+const COLOR_MIGRATIONS: Record<string, string> = {
+  "#ffb38a": "#ffd4bc",
+};
+
+function migrateShapeColors(shapes: Shape[]): Shape[] {
+  return shapes.map((s) => {
+    const next = COLOR_MIGRATIONS[s.color];
+    return next ? { ...s, color: next } : s;
+  });
+}
+
 export function loadBoard(storage: Pick<Storage, "getItem"> = localStorage): Shape[] | null {
   try {
     const raw = storage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as SavedBoard;
-    return parsed.version === 1 && Array.isArray(parsed.shapes) ? parsed.shapes : null;
+    return parsed.version === 1 && Array.isArray(parsed.shapes)
+      ? migrateShapeColors(parsed.shapes)
+      : null;
   } catch {
     return null;
   }

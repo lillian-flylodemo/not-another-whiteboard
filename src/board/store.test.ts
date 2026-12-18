@@ -100,4 +100,16 @@ describe("board persistence", () => {
     storage.setItem(STORAGE_KEY, JSON.stringify({ version: 99, shapes: [] }));
     expect(loadBoard(storage)).toBeNull();
   });
+
+  it("migrates the old saturated peach to pastel peach", () => {
+    const storage = memory();
+    storage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        shapes: [{ ...box("a"), color: "#ffb38a" }, box("b")],
+      }),
+    );
+    expect(loadBoard(storage)?.map((s) => s.color)).toEqual(["#ffd4bc", "#ffe066"]);
+  });
 });
