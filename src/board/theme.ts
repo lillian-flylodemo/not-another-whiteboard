@@ -10,14 +10,14 @@ export interface Theme {
 }
 
 export const THEMES: Record<ThemeId, Theme> = {
-  paper: { id: "paper", label: "Paper", background: "#fbf8f1", grid: "#e4ddcc", ink: "#2b2a33", stroke: "#2b2a33" },
+  paper: { id: "paper", label: "Paper", background: "#eaf4fb", grid: "#c9dde9", ink: "#2b2a33", stroke: "#2b2a33" },
   blueprint: { id: "blueprint", label: "Blueprint", background: "#1d4e89", grid: "#3a6aa5", ink: "#f4f8ff", stroke: "#e8f1ff" },
   midnight: { id: "midnight", label: "Midnight", background: "#17161f", grid: "#2b2a38", ink: "#f1eefc", stroke: "#cfc8f5" },
 };
 
 export const PALETTE = [
-  { name: "Lemon", value: "#ffe066" },
-  { name: "Peach", value: "#ffb38a" },
+  { name: "Lemon", value: "#fff0a8" },
+  { name: "Peach", value: "#ffd4bc" },
   { name: "Bubblegum", value: "#ff9ccf" },
   { name: "Lilac", value: "#c9b6ff" },
   { name: "Sky", value: "#8fd3ff" },

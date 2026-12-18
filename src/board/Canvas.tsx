@@ -15,7 +15,7 @@ import type { Theme } from "./theme";
 import { isBox, type BoxKind, type BoxShape, type Shape, type Tool, type Viewport } from "./types";
 
 const DEFAULTS: Record<BoxKind, Omit<BoxShape, "id" | "x" | "y" | "kind">> = {
-  sticky: { w: 170, h: 170, color: "#ffe066", text: "" },
+  sticky: { w: 170, h: 170, color: "#fff0a8", text: "" },
   rect: { w: 190, h: 110, color: "#8fd3ff", text: "" },
   ellipse: { w: 180, h: 120, color: "#9be7b4", text: "" },
   text: { w: 240, h: 56, color: "ink", text: "Say something" },
